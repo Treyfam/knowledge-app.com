@@ -69,6 +69,52 @@
     }
     footer { border-top: 1px solid var(--line); }
     @media (min-width: 52rem) { .join { grid-template-columns: 1fr 1fr; } }
+    body { background: #0b0a11; }
+    header { position: absolute; inset: 0 0 auto; z-index: 2; border: 0; background: linear-gradient(#090811bb, transparent); }
+    header a { min-height: 44px; display: inline-flex; align-items: center; }
+    .intro { position: relative; isolation: isolate; display: grid; align-items: end; min-height: 92svh; padding-block: 9rem 4rem; overflow: hidden; background: #1d2035; }
+    .hero-image, .intro::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+    .hero-image { object-fit: cover; object-position: 55% center; }
+    .intro::after { content: ""; background: linear-gradient(0deg,#0b0a11 0%,#0b0a1166 53%,#0b0a1122 80%),linear-gradient(90deg,#100d22a6,transparent 75%); }
+    .intro .wrap { width: 100%; }
+    h1 { font-size: clamp(3.6rem, 10vw, 9rem); max-width: 9ch; }
+    .entry, .play { display: inline-flex; align-items: center; min-height: 48px; padding: .65rem 1.15rem; border-radius: 999px; background: #ead6ff; color: #21112d; font-weight: 750; text-decoration: none; }
+    .discovery, .exchange, .preview { padding-block: clamp(3rem, 8vw, 7rem); }
+    .discovery { scroll-margin-top: 1rem; }
+    .discovery .explore { margin-top: 1.5rem; }
+    .scene { overflow: hidden; background: #191522; border-color: #42334c; }
+    .scene summary { position: relative; isolation: isolate; min-height: 9rem; display: flex; align-items: end; padding: 1.25rem; font: 1.55rem/1.12 Georgia, serif; }
+    .scene summary::after { content: "+"; margin-left: auto; padding-left: 1rem; color: #ead6ff; }
+    .scene[open] summary::after { content: "−"; }
+    .scene summary img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+    .scene summary::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg,#100c18ec,transparent 135%); }
+    .scene > div { padding: 1.25rem; }
+    .exchange { background: #1a1423; }
+    .story { display: grid; gap: 1rem; margin-top: 2rem; }
+    .story figure { margin: 0; }
+    .story img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; border-radius: .65rem; }
+    .story figcaption { padding-top: .8rem; color: var(--muted); }
+    .story strong { display: block; color: var(--ink); }
+    .preview { background: #110e19; }
+    .screen { position: relative; aspect-ratio: 16/9; display: grid; place-items: center; border: 1px solid #6a4885; border-radius: 1rem; overflow: hidden; background: radial-gradient(ellipse at center,#533370,#191126 70%); margin-block: 1.5rem; }
+    .screen iframe { border: 0; width: 100%; height: 100%; position: absolute; inset: 0; }
+    .field-note { border-block: 1px solid #42334c; max-width: none; background: radial-gradient(ellipse at 95% 60%,#372443,transparent 72%),#171220; }
+    .join { align-items: start; }
+    .join form { background: #191322; }
+    @media (min-width: 48rem) {
+      .discovery .explore { grid-template-columns: repeat(3, minmax(0,1fr)); align-items: start; }
+      .discovery .explore > :last-child { grid-column: 1/-1; }
+      .discovery .explore .explore { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .discovery .explore .explore > :last-child { grid-column: auto; }
+      .scene summary { min-height: 15rem; }
+      .story { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-image { animation: arrive 1.8s cubic-bezier(.2,.75,.2,1) both; }
+      .scene img { transition: transform .55s ease; }
+      .scene summary:hover img { transform: scale(1.06); }
+      @keyframes arrive { from { transform: scale(1.06); } to { transform: scale(1); } }
+    }
   </style>
 </head>
 <body>
@@ -78,31 +124,28 @@
   </div></header>
   <main>
     <section class="intro" aria-labelledby="welcome">
+      <img class="hero-image" alt="" fetchpriority="high" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=1600&amp;q=78" srcset="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=800&amp;q=75 800w, https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="100vw">
       <div class="wrap">
         <p class="eyebrow">The Place To Think</p>
         <h1 id="welcome">What makes you curious?</h1>
-        <p>Pick a question and see where it takes you.</p>
-        <p class="hint">Guest demonstration · Explore freely, without an account.</p>
+        <a class="entry" href="#discover">Follow a question</a>
+      </div>
+    </section>
+    <section class="wrap discovery" id="discover" aria-labelledby="discovery-title">
+        <p class="eyebrow">Guest exploration</p>
+        <h2 id="discovery-title">Where does curiosity take you?</h2>
         <div class="explore">
-          <details name="field-trip">
-            <summary>Why does rain have a smell?</summary>
+          <details class="scene" name="field-trip">
+            <summary><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&amp;fit=crop&amp;w=700&amp;q=76">Why does rain have a smell?</summary>
             <div><p>Raindrops hitting porous ground can release tiny airborne droplets that carry the scent of the soil.</p><p>Think of a smell that takes you somewhere. What would someone else notice in that same place?</p></div>
           </details>
-          <details name="field-trip">
-            <summary>How do you teach something you do by feel?</summary>
+          <details class="scene" name="field-trip">
+            <summary><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&amp;fit=crop&amp;w=700&amp;q=76">How do you teach something you do by feel?</summary>
             <div><p>Try describing the moment you know a dough is ready, a plant needs water, or a conversation needs a pause.</p><p>What small detail would help a beginner notice what you notice?</p></div>
           </details>
-          <details name="field-trip">
-            <summary>What can a street name tell you?</summary>
+          <details class="scene" name="field-trip">
+            <summary><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&amp;fit=crop&amp;w=700&amp;q=76">What can a street name tell you?</summary>
             <div><p>Pick a street you pass often. An old map or a neighbor's story could give you two different accounts of how it got its name.</p><p>What would you ask next?</p></div>
-          </details>
-          <details name="field-trip">
-            <summary>What could a baker teach a software engineer?</summary>
-            <div>
-              <p>In this imagined exchange, a baker describes watching how dough changes between folds. An engineer takes away a question for debugging: what changes between two observations?</p>
-              <p>Where in your own work would looking twice tell you more?</p>
-              <a href="#field-note">Try a private reflection</a>
-            </div>
           </details>
           <details name="field-trip">
             <summary>Take the question somewhere else</summary>
@@ -126,25 +169,41 @@
             </div>
           </details>
         </div>
+    </section>
+    <section class="exchange" aria-labelledby="exchange-title"><div class="wrap">
+      <p class="eyebrow">An imagined exchange</p>
+      <h2 id="exchange-title">What can a baker teach an engineer?</h2>
+      <div class="story">
+        <figure>
+          <img alt="Fresh loaves on a baker's workbench" loading="lazy" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&amp;fit=crop&amp;w=700&amp;q=76">
+          <figcaption><strong>At the workbench</strong>A baker watches how dough changes between folds.</figcaption>
+        </figure>
+        <figure>
+          <img alt="Code on a computer screen" loading="lazy" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&amp;fit=crop&amp;w=700&amp;q=76">
+          <figcaption><strong>At the keyboard</strong>An engineer borrows the habit. What changed between these two observations?</figcaption>
+        </figure>
+      </div>
+    </div></section>
+    <section class="preview" aria-labelledby="preview">
+      <div class="wrap">
+        <p class="eyebrow">Product walkthrough</p>
+        <h2 id="preview">Step inside Knowledge.</h2>
+        <div class="screen" id="walkthrough">
+          <a class="play" id="play-walkthrough" href="https://www.loom.com/share/3e427a0cc7974e1d906d68d8998ca8bc">Play the walkthrough</a>
+        </div>
+        <div class="preview-links">
+          <a href="https://www.loom.com/share/3e427a0cc7974e1d906d68d8998ca8bc">Open in Loom</a>
+          <a href="https://app.pitch.com/app/reader/384d0566-67db-4576-9641-7cb376e64971/ff797d45-f6de-437c-900f-ec6bd69bc5dd">View the product deck</a>
+        </div>
       </div>
     </section>
-    <section class="wrap field-note" id="field-note" aria-labelledby="note-title">
+    <section class="field-note" id="field-note" aria-labelledby="note-title"><div class="wrap">
       <h2 id="note-title">Keep a thought</h2>
       <label for="reflection">What did you notice, and what might you do next?</label>
       <textarea id="reflection" autocomplete="off" spellcheck="false" aria-describedby="note-privacy"></textarea>
       <p class="hint" id="note-privacy">This note stays on this page. It is never included in your early-access request.</p>
       <button type="button" id="clear-note" hidden>Clear my note</button>
-    </section>
-    <section class="preview" aria-labelledby="preview">
-      <div class="wrap">
-        <h2 id="preview">See Knowledge in use</h2>
-        <p>Follow a thought from discovery to reflection in the product walkthrough. Knowledge is anti-social by design. There are no follower counts or popularity rankings.</p>
-        <div class="preview-links">
-          <a href="https://www.loom.com/share/3e427a0cc7974e1d906d68d8998ca8bc">Watch the product walkthrough</a>
-          <a href="https://app.pitch.com/app/reader/384d0566-67db-4576-9641-7cb376e64971/ff797d45-f6de-437c-900f-ec6bd69bc5dd">View the existing product deck</a>
-        </div>
-      </div>
-    </section>
+    </div></section>
     <section class="wrap join" id="join" aria-labelledby="first100">
       <div>
         <p class="eyebrow">The First 100</p>
@@ -173,6 +232,16 @@
   <footer><div class="wrap">Knowledge · The Place To Think</div></footer>
   <script>
     const reflection = document.querySelector("#reflection");
+    document.querySelector("#play-walkthrough").addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const player = document.createElement("iframe");
+      player.src = "https://www.loom.com/embed/3e427a0cc7974e1d906d68d8998ca8bc";
+      player.title = "Knowledge product walkthrough";
+      player.allowFullscreen = true;
+      event.currentTarget.replaceWith(player);
+      player.focus();
+    });
     const clearNote = document.querySelector("#clear-note");
     clearNote.hidden = false;
     clearNote.addEventListener("click", () => {
