@@ -14,6 +14,7 @@
     gtag("config", "G-1NM8Z4DEE9");
   </script>
   <style>
+    [hidden] { display: none !important; }
     :root {
       color-scheme: dark;
       --ink: #f9f1ff;
@@ -115,6 +116,33 @@
       .scene summary:hover img { transform: scale(1.06); }
       @keyframes arrive { from { transform: scale(1.06); } to { transform: scale(1); } }
     }
+    header { position: fixed; background: #100e18f5; }
+    section[id] { scroll-margin-top: 6rem; }
+    .intro h1 { max-width: 12ch; font-size: clamp(3rem, 9vw, 8rem); }
+    .intro p { color: #fff5e9; }
+    .hero-actions, .controls { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+    .controls button, .hero-actions a { min-height: 44px; }
+    .controls button { background: #30223f; color: #fff2ff; }
+    .controls button[aria-pressed="true"] { background: #ead6ff; color: #21112d; }
+    dialog { padding: 0; max-height: 90dvh; width: min(92vw, 52rem); border: 1px solid #8f689f; border-radius: 1rem; background: #191321; color: var(--ink); }
+    dialog::backdrop { background: #090611dc; }
+    .chapter-photo { width: 100%; height: clamp(9rem, 30vh, 17rem); object-fit: cover; display: block; }
+    .chapter-copy { padding: clamp(1rem, 4vw, 2rem); }
+    .chapter-copy h2 { font-size: clamp(1.75rem, 5vw, 3rem); }
+    .rooms { margin-top: 2rem; }
+    .room-copy { margin-top: 1rem; min-height: 5rem; }
+    .loop-stage { margin-block: 1.5rem; padding: 1.25rem; border-left: 2px solid var(--accent); background: #211729; }
+    .contribute { position: relative; isolation: isolate; padding-block: clamp(4rem, 13vw, 10rem); background: #362636; }
+    .contribute img, .contribute::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+    .contribute img { object-fit: cover; }
+    .contribute::after { content: ""; background: linear-gradient(90deg,#170f20f2,#170f2077); }
+    .contribute h2 { max-width: 15ch; }
+    @media (min-width: 48rem) {
+      .discovery .explore { grid-template-columns: repeat(6,minmax(0,1fr)); }
+      .discovery .explore > .scene { grid-column: span 2; }
+      .discovery .explore > .scene:nth-child(-n+2) { grid-column: span 3; }
+      .discovery .explore > .scene:nth-child(-n+2) summary { min-height: 22rem; }
+    }
   </style>
 </head>
 <body>
@@ -124,11 +152,15 @@
   </div></header>
   <main>
     <section class="intro" aria-labelledby="welcome">
-      <img class="hero-image" alt="" fetchpriority="high" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=1600&amp;q=78" srcset="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=800&amp;q=75 800w, https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=1600&amp;q=78 1600w" sizes="100vw">
+      <img class="hero-image" alt="" fetchpriority="high" src="assets/photo-1519681393784-d120267933ba-1600.webp" srcset="assets/photo-1519681393784-d120267933ba-800.webp 800w, assets/photo-1519681393784-d120267933ba-1600.webp 1600w" sizes="100vw">
       <div class="wrap">
         <p class="eyebrow">The Place To Think</p>
-        <h1 id="welcome">What makes you curious?</h1>
-        <a class="entry" href="#discover">Follow a question</a>
+        <h1 id="welcome">There is so much left to discover.</h1>
+        <p>The world through different experiences, perspectives and discoveries. What will you discover today?</p>
+        <div class="hero-actions">
+          <a class="entry" href="#discover">Begin exploring</a>
+          <a href="#join">Join the First 100</a>
+        </div>
       </div>
     </section>
     <section class="wrap discovery" id="discover" aria-labelledby="discovery-title">
@@ -136,18 +168,26 @@
         <h2 id="discovery-title">Where does curiosity take you?</h2>
         <div class="explore">
           <details class="scene" name="field-trip">
-            <summary><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&amp;fit=crop&amp;w=700&amp;q=76">Why does rain have a smell?</summary>
-            <div><p>Raindrops hitting porous ground can release tiny airborne droplets that carry the scent of the soil.</p><p>Think of a smell that takes you somewhere. What would someone else notice in that same place?</p></div>
+            <summary><img alt="" loading="lazy" src="assets/photo-1515694346937-94d85e41e6f0-700.webp">Why does rain have a smell?</summary>
+            <div><p>Raindrops hitting porous ground can release tiny airborne droplets that carry the scent of the soil.</p><p>Think of a smell that takes you somewhere. What would someone else notice in that same place?</p><a href="https://doi.org/10.1038/ncomms7083">Read the research on raindrops and aerosols</a></div>
           </details>
           <details class="scene" name="field-trip">
-            <summary><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&amp;fit=crop&amp;w=700&amp;q=76">How do you teach something you do by feel?</summary>
+            <summary><img alt="" loading="lazy" src="assets/photo-1555066931-4365d14bab8c-700.webp">What could a baker teach an engineer?</summary>
+            <div><p>A baker notices changes between folds. An engineer can borrow that habit when comparing two versions of a program.</p><p>Where would looking twice help you?</p><a href="#exchange-title">See the imagined exchange</a></div>
+          </details>
+          <details class="scene" name="field-trip">
+            <summary><img alt="" loading="lazy" src="assets/photo-1519681393784-d120267933ba-800.webp">What shapes who we become?</summary>
+            <div><p>Think of a place you left or a person whose habits you picked up. What did you carry forward?</p><p>Ask someone who shared that experience what they remember. Their answer might change what you notice about your own.</p><a href="#field-note">Keep a private thought</a></div>
+          </details>
+          <details class="scene" name="field-trip">
+            <summary><img alt="" loading="lazy" src="assets/photo-1509440159596-0249088772ff-700.webp">How do you teach something you do by feel?</summary>
             <div><p>Try describing the moment you know a dough is ready, a plant needs water, or a conversation needs a pause.</p><p>What small detail would help a beginner notice what you notice?</p></div>
           </details>
           <details class="scene" name="field-trip">
-            <summary><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&amp;fit=crop&amp;w=700&amp;q=76">What can a street name tell you?</summary>
+            <summary><img alt="" loading="lazy" src="assets/photo-1519501025264-65ba15a82390-700.webp">What can a street name tell you?</summary>
             <div><p>Pick a street you pass often. An old map or a neighbor's story could give you two different accounts of how it got its name.</p><p>What would you ask next?</p></div>
           </details>
-          <details name="field-trip">
+          <details name="field-trip" hidden>
             <summary>Take the question somewhere else</summary>
             <div class="explore">
               <details>
@@ -170,19 +210,33 @@
           </details>
         </div>
     </section>
+    <dialog id="chapter" aria-labelledby="chapter-title">
+      <img class="chapter-photo" alt="">
+      <div class="chapter-copy">
+        <h2 id="chapter-title" tabindex="-1"></h2>
+        <div id="chapter-content"></div>
+        <div class="controls">
+          <button type="button" id="chapter-prev">Previous discovery</button>
+          <button type="button" id="chapter-next">Next discovery</button>
+          <button type="button" id="chapter-close">Close</button>
+        </div>
+      </div>
+    </dialog>
     <section class="exchange" aria-labelledby="exchange-title"><div class="wrap">
       <p class="eyebrow">An imagined exchange</p>
-      <h2 id="exchange-title">What can a baker teach an engineer?</h2>
+      <h2 id="exchange-title">Different lives. Shared understanding.</h2>
       <div class="story">
         <figure>
-          <img alt="Fresh loaves on a baker's workbench" loading="lazy" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&amp;fit=crop&amp;w=700&amp;q=76">
+          <img alt="Fresh loaves on a baker's workbench" loading="lazy" src="assets/photo-1509440159596-0249088772ff-700.webp">
           <figcaption><strong>At the workbench</strong>A baker watches how dough changes between folds.</figcaption>
         </figure>
         <figure>
-          <img alt="Code on a computer screen" loading="lazy" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&amp;fit=crop&amp;w=700&amp;q=76">
+          <img alt="Code on a computer screen" loading="lazy" src="assets/photo-1555066931-4365d14bab8c-700.webp">
           <figcaption><strong>At the keyboard</strong>An engineer borrows the habit. What changed between these two observations?</figcaption>
         </figure>
       </div>
+      <p style="margin-top: 2rem">A gardener notices when a seedling needs space. A team mentor might borrow that instinct and give a new colleague room to try before stepping in.</p>
+      <p><strong>Everyone knows something that someone else could benefit from.</strong></p>
     </div></section>
     <section class="preview" aria-labelledby="preview">
       <div class="wrap">
@@ -195,22 +249,36 @@
           <a href="https://www.loom.com/share/3e427a0cc7974e1d906d68d8998ca8bc">Open in Loom</a>
           <a href="https://app.pitch.com/app/reader/384d0566-67db-4576-9641-7cb376e64971/ff797d45-f6de-437c-900f-ec6bd69bc5dd">View the product deck</a>
         </div>
+        <div class="rooms">
+          <p class="eyebrow">Conceptual room examples</p>
+          <div class="controls" id="room-controls" aria-label="Explore rooms"></div>
+          <p class="room-copy" id="room-copy" aria-live="polite"></p>
+        </div>
       </div>
     </section>
     <section class="field-note" id="field-note" aria-labelledby="note-title"><div class="wrap">
-      <h2 id="note-title">Keep a thought</h2>
+      <p class="eyebrow">The Knowledge Loop · Illustrative example</p>
+      <h2 id="note-title">When knowledge becomes yours.</h2>
+      <div class="controls" id="loop-controls" aria-label="Explore the Knowledge Loop"></div>
+      <p class="loop-stage" id="loop-stage" aria-live="polite">Start with something you noticed, then decide what you might try.</p>
       <label for="reflection">What did you notice, and what might you do next?</label>
       <textarea id="reflection" autocomplete="off" spellcheck="false" aria-describedby="note-privacy"></textarea>
       <p class="hint" id="note-privacy">This note stays on this page. It is never included in your early-access request.</p>
       <button type="button" id="clear-note" hidden>Clear my note</button>
     </div></section>
+    <section class="contribute" aria-labelledby="contribution-title">
+      <img alt="" loading="lazy" src="assets/photo-1529156069898-49953e39b3ac-1200.webp">
+      <div class="wrap">
+        <h2 id="contribution-title">Knowledge needs your knowledge.</h2>
+        <p>Your experiences. Your discoveries. Your skills. Your perspectives. Your understanding.</p>
+        <p>Bring what you know.<br>Discover what you don't.<br>Grow through what we share.</p>
+      </div>
+    </section>
     <section class="wrap join" id="join" aria-labelledby="first100">
       <div>
         <p class="eyebrow">The First 100</p>
-        <h2 id="first100">Knowledge needs your knowledge.</h2>
-        <p>Everyone knows something that someone else could benefit from.</p>
-        <p>Bring what you know.<br>Discover what you don't.<br>Grow through what we share.</p>
-        <p>We’re inviting our first 100 contributing members to share a skill, a perspective, or a question and help shape Knowledge.</p>
+        <h2 id="first100">Become one of our First 100.</h2>
+        <p>We're bringing together 100 people from different backgrounds and walks of life who believe knowledge is meant to be shared.</p>
       </div>
       <form id="signup" action="https://formsubmit.co/founder@knowledge-app.com" method="post">
         <input type="hidden" name="_subject" value="Knowledge First 100 request">
@@ -231,6 +299,72 @@
   </main>
   <footer><div class="wrap">Knowledge · The Place To Think</div></footer>
   <script>
+    const chapter = document.querySelector("#chapter");
+    const scenes = [...document.querySelectorAll(".scene")];
+    let currentScene = 0;
+    let chapterTrigger;
+
+    function showChapter(index) {
+      currentScene = (index + scenes.length) % scenes.length;
+      const scene = scenes[currentScene];
+      const title = chapter.querySelector("h2");
+      title.textContent = scene.querySelector("summary").textContent;
+      chapter.querySelector("img").src = scene.querySelector("img").src;
+      chapter.querySelector("#chapter-content").replaceChildren(...[...scene.lastElementChild.children].map(node => node.cloneNode(true)));
+      if (!chapter.open) chapter.showModal();
+      title.focus();
+    }
+
+    if (typeof chapter.showModal === "function") {
+      scenes.forEach((scene, index) => scene.querySelector("summary").addEventListener("click", event => {
+        event.preventDefault();
+        chapterTrigger = event.currentTarget;
+        showChapter(index);
+      }));
+      chapter.querySelector("#chapter-prev").onclick = () => showChapter(currentScene - 1);
+      chapter.querySelector("#chapter-next").onclick = () => showChapter(currentScene + 1);
+      chapter.querySelector("#chapter-close").onclick = () => chapter.close();
+      chapter.addEventListener("close", () => {
+        chapterTrigger?.focus({ preventScroll: true });
+      });
+      chapter.addEventListener("click", event => {
+        if (event.target.closest('a[href^="#"]')) chapter.close();
+      });
+    }
+
+    function createSelector(controls, output, entries) {
+      const buttons = entries.map(([label, copy]) => {
+        const choice = document.createElement("button");
+        choice.type = "button";
+        choice.textContent = label;
+        choice.addEventListener("click", () => {
+          buttons.forEach(item => item.setAttribute("aria-pressed", String(item === choice)));
+          output.textContent = copy;
+        });
+        controls.append(choice);
+        return choice;
+      });
+      buttons[0].click();
+    }
+
+    createSelector(document.querySelector("#room-controls"), document.querySelector("#room-copy"), [
+      ["Knowledge", "Follow a question that caught your attention and see where it takes you."],
+      ["Newsroom", "Consider what a headline leaves out and which perspectives would help fill the gaps."],
+      ["Reels", "Start with a short idea, then ask what you would need to understand it more deeply."],
+      ["Spiritual Space", "Consider how two people can find meaning in the same quiet ritual."],
+      ["Mental Wells", "Pause over an experience and try naming what shifted for you."],
+      ["Profile", "Imagine introducing yourself through the things you know and the questions you carry."],
+      ["Forum", "Bring a question to others and look for a perspective you hadn't considered."],
+      ["Messages", "Imagine continuing a shared thought in a more personal conversation."]
+    ]);
+    createSelector(document.querySelector("#loop-controls"), document.querySelector("#loop-stage"), [
+      ["Discover", "A gardener learns that seedlings can lean toward available light."],
+      ["Reflect", "She notices that the seedlings on her own windowsill lean the same way."],
+      ["Choose", "She decides to rotate one tray and leave another where it is."],
+      ["Act", "She rotates the tray and marks the date so she can remember when she began."],
+      ["Return", "A week later, she compares the trays. What changed? What else might explain it?"]
+    ]);
+
     const reflection = document.querySelector("#reflection");
     document.querySelector("#play-walkthrough").addEventListener("click", (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
