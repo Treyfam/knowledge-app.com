@@ -310,7 +310,7 @@
         <h2 id="first100">Become one of our First 100.</h2>
         <p>We're bringing together 100 people from different backgrounds and walks of life who believe knowledge is meant to be shared.</p>
       </div>
-      <form id="signup" action="https://formsubmit.co/founder@knowledge-app.com" method="post">
+      <form id="signup" action="https://knowledge-early-access.early-access.workers.dev/early-access" method="post">
         <input type="hidden" name="_subject" value="Knowledge First 100 request">
         <input type="hidden" name="_captcha" value="false">
         <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
@@ -321,7 +321,8 @@
         <label for="reason">What could you share? (optional)</label>
         <textarea id="reason" name="reason" maxlength="1000"></textarea>
         <p class="hint">We’ll use your email to follow up about early access.</p>
-        <button type="submit">Request early access</button>
+        <button type="submit" disabled>Request early access</button>
+        <noscript><p>Please enable JavaScript or email Knowledge to request early access.</p></noscript>
         <p id="signup-status" role="status" aria-live="polite"></p>
         <p class="hint">Need help? <a href="mailto:founder@knowledge-app.com">Email Knowledge</a>.</p>
       </form>
@@ -428,12 +429,20 @@
     let sending = false;
     let accepted = false;
 
+    button.disabled = false;
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (sending || accepted) return;
       const data = new FormData(form);
-      data.set("email", String(data.get("email")).trim());
-      const endpoint = form.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
+      const campaignSource = new URLSearchParams(location.search).get("utm_source") ?? "";
+      const payload = {
+        name: data.get("name"),
+        email: String(data.get("email")).trim(),
+        reason: data.get("reason"),
+        _honey: data.get("_honey"),
+        source: /^[a-z0-9_-]{1,64}$/i.test(campaignSource) ? campaignSource : ""
+      };
+      const endpoint = form.action;
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 15000);
 
@@ -443,13 +452,17 @@
       try {
         const response = await fetch(endpoint, {
           method: "POST",
-          headers: { Accept: "application/json" },
-          body: new URLSearchParams(data),
+          headers: { Accept: "application/json", "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
           signal: controller.signal
         });
         const result = await response.json();
         if (!response.ok || ![true, "true"].includes(result.success)) {
-          status.textContent = "The signup service could not accept your request. Your entries are still here. Try again or email Knowledge for help.";
+          status.textContent = response.status === 429
+            ? "Too many requests were made recently. Your entries are still here. Try again later."
+            : response.status === 400
+              ? "Please check your name and email address, then try again. Your entries are still here."
+              : "The signup service could not accept your request. Your entries are still here. Try again or email Knowledge for help.";
           return;
         }
         accepted = true;
