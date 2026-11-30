@@ -102,6 +102,36 @@
     .field-note { border-block: 1px solid #42334c; max-width: none; background: radial-gradient(ellipse at 95% 60%,#372443,transparent 72%),#171220; }
     .join { align-items: start; }
     .join form { background: #191322; }
+    .signup-confirmation {
+      padding: clamp(1.25rem, 5vw, 3rem);
+      border: 1px solid #74578a;
+      border-radius: 1rem;
+      background: radial-gradient(ellipse at 12% 0%, #442956, transparent 65%), #191322;
+      overflow-wrap: break-word;
+    }
+    .signup-confirmation h3 {
+      margin: 1rem 0;
+      font: 400 clamp(2rem, 5vw, 3.5rem)/1.08 Georgia, serif;
+    }
+    .confirmation-mark {
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      color: #281437;
+      background: #e5c7ff;
+      box-shadow: 0 0 1.75rem #d293ff55;
+      font-size: 1.5rem;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .signup-confirmation:not([hidden]) { animation: confirmation-in .35s ease-out both; }
+      .signup-confirmation:not([hidden]) .confirmation-mark { animation: confirmation-in .5s ease-out both; }
+      @keyframes confirmation-in {
+        from { opacity: 0; transform: translateY(.5rem); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
     @media (min-width: 48rem) {
       .discovery .explore { grid-template-columns: repeat(3, minmax(0,1fr)); align-items: start; }
       .discovery .explore > :last-child { grid-column: 1/-1; }
@@ -295,6 +325,15 @@
         <p id="signup-status" role="status" aria-live="polite"></p>
         <p class="hint">Need help? <a href="mailto:founder@knowledge-app.com">Email Knowledge</a>.</p>
       </form>
+      <div class="signup-confirmation" id="signup-confirmation" aria-labelledby="confirmation-title" hidden>
+        <span class="confirmation-mark" aria-hidden="true">&#10003;</span>
+        <h3 id="confirmation-title" tabindex="-1">You're one step closer.</h3>
+        <p>Your early-access request has been successfully received.</p>
+        <p>Thank you for being willing to share your knowledge. We'll be in touch through the email address you provided.</p>
+        <p>Bring what you know.<br>Discover what you don't.<br>Grow through what we share.</p>
+        <p>Knowledge - The Place To Think.</p>
+        <a class="entry" href="#discover">Continue exploring</a>
+      </div>
     </section>
   </main>
   <footer><div class="wrap">Knowledge · The Place To Think</div></footer>
@@ -415,8 +454,9 @@
         }
         accepted = true;
         form.reset();
-        button.textContent = "Request sent";
-        status.textContent = "Thanks for requesting early access to Knowledge. We’ll use your email to follow up.";
+        form.hidden = true;
+        document.querySelector("#signup-confirmation").hidden = false;
+        document.querySelector("#confirmation-title").focus();
       } catch {
         status.textContent = "We couldn’t confirm whether your request went through. Your entries are still here. Email Knowledge for help, or retry if your connection dropped.";
       } finally {
