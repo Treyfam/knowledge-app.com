@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171126">
   <meta name="description" content="Explore a question, share what you know, and help shape the first 100 members of Knowledge.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.knowledge-app.com/">
+  <meta property="og:title" content="Knowledge | The Place To Think">
+  <meta property="og:description" content="Discover through other people's experiences, share what you know, and turn what you learn into something meaningful.">
+  <meta property="og:image" content="https://www.knowledge-app.com/assets/knowledge-social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Knowledge: There is so much left to discover.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Knowledge | The Place To Think">
+  <meta name="twitter:description" content="Discover through other people's experiences, share what you know, and turn what you learn into something meaningful.">
+  <meta name="twitter:image" content="https://www.knowledge-app.com/assets/knowledge-social.jpg">
+  <meta name="twitter:image:alt" content="Knowledge: There is so much left to discover.">
   <title>Knowledge | The Place To Think</title>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1NM8Z4DEE9"></script>
   <script>
@@ -186,7 +199,7 @@
       <div class="wrap">
         <p class="eyebrow">The Place To Think</p>
         <h1 id="welcome">There is so much left to discover.</h1>
-        <p>The world through different experiences, perspectives and discoveries. What will you discover today?</p>
+        <p>Discover through other people's experiences, share what you know, and turn what you learn into something meaningful.</p>
         <div class="hero-actions">
           <a class="entry" href="#discover">Begin exploring</a>
           <a href="#join">Join the First 100</a>
@@ -245,6 +258,12 @@
       <div class="chapter-copy">
         <h2 id="chapter-title" tabindex="-1"></h2>
         <div id="chapter-content"></div>
+        <form id="perspective-review">
+          <label for="perspective-text">Share a short perspective for review</label>
+          <textarea id="perspective-text" maxlength="500" required></textarea>
+          <p class="hint">Opens a private email draft. Send it only if you want Knowledge to review it. Nothing is published automatically. The examples above are illustrative.</p>
+          <button type="submit">Review email draft</button>
+        </form>
         <div class="controls">
           <button type="button" id="chapter-prev">Previous discovery</button>
           <button type="button" id="chapter-next">Next discovery</button>
@@ -280,7 +299,7 @@
           <a href="https://app.pitch.com/app/reader/384d0566-67db-4576-9641-7cb376e64971/ff797d45-f6de-437c-900f-ec6bd69bc5dd">View the product deck</a>
         </div>
         <div class="rooms">
-          <p class="eyebrow">Conceptual room examples</p>
+          <p class="eyebrow">Room guide · illustrative examples</p>
           <div class="controls" id="room-controls" aria-label="Explore rooms"></div>
           <p class="room-copy" id="room-copy" aria-live="polite"></p>
         </div>
@@ -322,10 +341,12 @@
         <textarea id="reason" name="reason" maxlength="1000"></textarea>
         <p class="hint">We’ll use your email to follow up about early access.</p>
         <button type="submit" disabled>Request early access</button>
-        <noscript><p>Please enable JavaScript or email Knowledge to request early access.</p></noscript>
+
         <p id="signup-status" role="status" aria-live="polite"></p>
         <p class="hint">Need help? <a href="mailto:founder@knowledge-app.com">Email Knowledge</a>.</p>
       </form>
+      <p id="signup-js-warning">Please enable JavaScript or <a href="mailto:founder@knowledge-app.com">email Knowledge</a> to request early access.</p>
+      <script>document.getElementById("signup-js-warning").hidden = true;</script>
       <div class="signup-confirmation" id="signup-confirmation" aria-labelledby="confirmation-title" hidden>
         <span class="confirmation-mark" aria-hidden="true">&#10003;</span>
         <h3 id="confirmation-title" tabindex="-1">You're one step closer.</h3>
@@ -341,11 +362,24 @@
   <script>
     const chapter = document.querySelector("#chapter");
     const scenes = [...document.querySelectorAll(".scene")];
+    const perspective = document.querySelector("#perspective-text");
+    const drafts = new Map();
+    perspective.addEventListener("input", () => drafts.set(currentScene, perspective.value));
+    document.querySelector("#perspective-review").addEventListener("submit", event => {
+      event.preventDefault();
+      const note = perspective.value.trim();
+      if (!note) return;
+      const topic = chapter.querySelector("h2").textContent.trim();
+      location.href = "mailto:founder@knowledge-app.com?subject=" +
+        encodeURIComponent("Knowledge discovery perspective: " + topic) +
+        "&body=" + encodeURIComponent(note);
+    });
     let currentScene = 0;
     let chapterTrigger;
 
     function showChapter(index) {
       currentScene = (index + scenes.length) % scenes.length;
+      perspective.value = drafts.get(currentScene) ?? "";
       const scene = scenes[currentScene];
       const title = chapter.querySelector("h2");
       title.textContent = scene.querySelector("summary").textContent;
@@ -388,14 +422,14 @@
     }
 
     createSelector(document.querySelector("#room-controls"), document.querySelector("#room-copy"), [
-      ["Knowledge", "Follow a question that caught your attention and see where it takes you."],
-      ["Newsroom", "Consider what a headline leaves out and which perspectives would help fill the gaps."],
-      ["Reels", "Start with a short idea, then ask what you would need to understand it more deeply."],
-      ["Spiritual Space", "Consider how two people can find meaning in the same quiet ritual."],
-      ["Mental Wells", "Pause over an experience and try naming what shifted for you."],
-      ["Profile", "Imagine introducing yourself through the things you know and the questions you carry."],
-      ["Forum", "Bring a question to others and look for a perspective you hadn't considered."],
-      ["Messages", "Imagine continuing a shared thought in a more personal conversation."]
+      ["Knowledge", "Explore ideas people share. When something catches your attention, use it as a starting point for a question or reflection."],
+      ["Newsroom", "Explore news and current events. Ask what a headline leaves out and which sources or perspectives could fill the gaps."],
+      ["Reels", "Explore short-form ideas. Take one insight away and decide what you would need to understand it more deeply."],
+      ["Spiritual Space", "Explore questions of meaning and spiritual experience. Consider how two people can find different meanings in the same ritual."],
+      ["Mental Wells", "Make time for reflection and personal understanding. Revisit an experience and try naming what shifted for you."],
+      ["Profile", "Introduce yourself through your interests, what you know, and the questions you carry."],
+      ["Forum", "Start or join a threaded discussion. Bring a question to others and look for a perspective you hadn't considered."],
+      ["Messages", "Continue a conversation directly with another person when a thought deserves a more personal exchange."]
     ]);
     createSelector(document.querySelector("#loop-controls"), document.querySelector("#loop-stage"), [
       ["Discover", "A gardener learns that seedlings can lean toward available light."],
@@ -426,6 +460,8 @@
     const form = document.querySelector("#signup");
     const button = form.querySelector("button");
     const status = document.querySelector("#signup-status");
+    const confirmation = document.querySelector("#signup-confirmation");
+    const confirmationTitle = document.querySelector("#confirmation-title");
     let sending = false;
     let accepted = false;
 
@@ -466,11 +502,12 @@
           return;
         }
         accepted = true;
-        form.reset();
+        status.textContent = "Your request was received.";
+        confirmation.hidden = false;
         form.hidden = true;
-        document.querySelector("#signup-confirmation").hidden = false;
-        document.querySelector("#confirmation-title").focus();
+        confirmationTitle.focus();
       } catch {
+        if (accepted) return;
         status.textContent = "We couldn’t confirm whether your request went through. Your entries are still here. Email Knowledge for help, or retry if your connection dropped.";
       } finally {
         clearTimeout(timeout);
