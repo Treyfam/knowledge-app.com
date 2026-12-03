@@ -261,8 +261,9 @@
         <form id="perspective-review">
           <label for="perspective-text">Share a short perspective for review</label>
           <textarea id="perspective-text" maxlength="500" required></textarea>
-          <p class="hint">Opens a private email draft. Send it only if you want Knowledge to review it. Nothing is published automatically. The examples above are illustrative.</p>
-          <button type="submit">Review email draft</button>
+          <p class="hint">Submitting sends this perspective privately to Knowledge for review. Nothing is published automatically. The examples above are illustrative.</p>
+          <button type="submit">Send for review</button>
+          <p id="perspective-status" role="status"></p>
         </form>
         <div class="controls">
           <button type="button" id="chapter-prev">Previous discovery</button>
@@ -365,14 +366,42 @@
     const perspective = document.querySelector("#perspective-text");
     const drafts = new Map();
     perspective.addEventListener("input", () => drafts.set(currentScene, perspective.value));
-    document.querySelector("#perspective-review").addEventListener("submit", event => {
+    const perspectiveForm = document.querySelector("#perspective-review");
+    const perspectiveButton = perspectiveForm.querySelector("button");
+    const perspectiveStatus = document.querySelector("#perspective-status");
+    const perspectiveRequests = new Map();
+    perspectiveForm.addEventListener("submit", async event => {
       event.preventDefault();
       const note = perspective.value.trim();
-      if (!note) return;
+      if (!note || perspectiveButton.disabled) return;
+      const sceneIndex = currentScene;
       const topic = chapter.querySelector("h2").textContent.trim();
-      location.href = "mailto:founder@knowledge-app.com?subject=" +
-        encodeURIComponent("Knowledge discovery perspective: " + topic) +
-        "&body=" + encodeURIComponent(note);
+      const candidate = new URLSearchParams(location.search).get("utm_source") ?? "";
+      const source = /^[a-z0-9_-]{1,64}$/i.test(candidate) ? candidate : "";
+      const previous = perspectiveRequests.get(sceneIndex);
+      const id = previous?.note === note ? previous.id : crypto.randomUUID();
+      perspectiveRequests.set(sceneIndex, { id, note });
+      perspectiveButton.disabled = true;
+      perspectiveStatus.textContent = "Sending for review…";
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      try {
+        const response = await fetch("https://knowledge-early-access.early-access.workers.dev/guest-perspective", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id, topic, note, source, consent: true }),
+          signal: controller.signal
+        });
+        if (!response.ok || (await response.json()).success !== true) throw new Error();
+        if (drafts.get(sceneIndex)?.trim() === note) drafts.delete(sceneIndex);
+        if (currentScene === sceneIndex && perspective.value.trim() === note) perspective.value = "";
+        perspectiveStatus.textContent = "Your perspective was received for private review.";
+      } catch {
+        perspectiveStatus.textContent = "We couldn’t confirm receipt. Your draft is still here. Return to this discovery to retry.";
+      } finally {
+        clearTimeout(timeout);
+        perspectiveButton.disabled = false;
+      }
     });
     let currentScene = 0;
     let chapterTrigger;
